@@ -4,7 +4,7 @@ import LoginForm from './LoginForm';
 import RegisterForm from './RegisterForm';
 import './auth.css';
 const { Title } = Typography;
-const AuthPage = () => {
+const AuthPage = (props) => {
   return (
     <div className="auth-wrapper">
       <Card className="auth-card" bordered>
@@ -17,7 +17,7 @@ const AuthPage = () => {
             {
               key: 'login',
               label: 'Đăng nhập',
-              children: <LoginForm />,
+              children: <LoginForm setIsLogged={props.setIsLogged}/>,
             },
             {
               key: 'register',

@@ -9,6 +9,10 @@ const userService = {
     },
     register: async (user) => {
         return await apiService.callApiAsync('POST', '/users/register', user);
+    },
+
+    updateAvatarAsync: async (url, userID) => {
+        return await apiService.callApiAsync('PUT', '/users/update-avatar/' + userID + '?avatar=' + url);
     }
 }
 

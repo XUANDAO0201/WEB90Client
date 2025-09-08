@@ -3,7 +3,7 @@ import { Form, Input, Button, Checkbox, Typography, Divider } from 'antd';
 import { MailOutlined, LockOutlined, GoogleOutlined, GithubOutlined } from '@ant-design/icons';
 import userService from './api-services/user-service';
 const { Text, Link } = Typography;
-const LoginForm = () => {
+const LoginForm = (props) => {
   const [loading, setLoading] = useState(false);
   const onFinish = async (values) => {
     setLoading(true);
@@ -13,7 +13,9 @@ const LoginForm = () => {
       console.log('Login values:', values);
       let res = await userService.login(values.username, values.password);
       console.log('Login result:', res);
+      localStorage.setItem("userInfo", JSON.stringify(res.data));
       alert("Đăng nhập thành công");
+      props.setIsLogged(true);
       // Ví dụ: điều hướng sau khi login
       // navigate('/dashboard');
     } catch (err) {
